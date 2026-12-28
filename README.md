@@ -1,23 +1,23 @@
 # CancelScope: Hotel Booking Insight Report
 
-An analysis of about 119,000 hotel bookings for the Revenue Manager of Hotel Insight Group, a fictional company. Her request was "Cancellations are hurting us. Fix it!"
+An analysis of approximately 119,000 hotel bookings prepared for the Revenue Manager of Hotel Insight Group, a fictional company. Her request was: "Cancellations are hurting us. Fix it!"
 
-This is the independent project of AMIT Course 2, Topic 6 (c2-t6-ip3), on a real public dataset. **The findings are in [EDA_REPORT.md](EDA_REPORT.md).**
+This is the independent project for AMIT Course 2, Topic 6 (c2-t6-ip3), using a real public dataset. **The findings are documented in [EDA_REPORT.md](EDA_REPORT.md).**
 
 ## What the project does
 
-- Turns the request into a cancellation-rate metric.
-- Compares rates across booking types, with their group sizes.
-- Checks for a likely confounder.
-- Quantifies uncertainty with confidence intervals, a bootstrap and hypothesis tests.
-- Confirms one finding on held-out 2017 bookings.
-- Checks AI-suggested hypotheses against the data before using any of them.
+- Translates a broad business request into measurable cancellation-rate questions.
+- Compares cancellation rates across booking characteristics while considering sample sizes.
+- Investigates possible confounding factors.
+- Measures uncertainty using confidence intervals, bootstrap resampling, and statistical tests.
+- Tests a selected finding against a separate 2017 holdout period.
+- Evaluates AI-generated hypotheses against the dataset before accepting or rejecting them.
 
 ## Quick start
 
-Run these from the project folder.
+Run the following commands from the project directory.
 
-1. Create and activate a virtual environment:
+### 1. Create and activate a virtual environment
 
 ```bash
 # Windows
@@ -29,63 +29,80 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-2. Install the exact package versions:
+### 2. Install the required packages
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Regenerate every number and figure:
+### 3. Run the analysis
 
 ```bash
 python evidence.py
 ```
 
+The main analysis script uses the data-audit functions from `data_audit.py`, checks the dataset, and then performs the analysis.
+
 | | |
 |---|---|
-| **Runs** | The data check from `check_data.py`, then the whole analysis |
-| **Writes** | Every file in `figures/`, and `findings_log.csv` |
-| **Takes** | About 20 seconds |
-| **Randomness** | Every random step is seeded; the main seed is 42, and seed 7 is used for the seed check |
+| **Runs** | Dataset validation followed by the full analysis |
+| **Writes** | Figures in `figures/` and the analysis evidence register |
+| **Randomness** | Random procedures use fixed seeds: 42 for the main analysis and 7 for the seed-sensitivity check |
 
-The scripts are split into `# %%` cells, so they also run cell by cell in VS Code. To run only the data check, use `python check_data.py`.
+To run the dataset audit separately:
+
+```bash
+python data_audit.py
+```
+
+Both Python files are divided into `# %%` cells and can also be executed cell by cell in VS Code.
 
 ## Project layout
 
 ```text
 hotel_cancellations/
-├── README.md            what the project is and how to run it
-├── analysis_plan.md     problem, decision, metrics, questions, hypotheses and data check (committed first)
-├── check_data.py        data check: shape, dtypes, missing values, duplicates, dates, cancellation rates
-├── evidence.py          the full analysis; regenerates every number and figure in the report
-├── EDA_REPORT.md        the Insight Report
-├── ai_log.md            the AI prompt, the AI reply and the three checks for each suggestion
-├── findings_log.csv     each AI suggestion with its checks, evidence and verdict (written by evidence.py)
-├── requirements.txt     exact package versions
+├── README.md
+├── analysis_plan.md
+├── data_audit.py
+├── evidence.py
+├── EDA_REPORT.md
+├── ai_log.md
+├── analysis_evidence_register.csv
+├── requirements.txt
 ├── .gitignore
 ├── data/
-│   └── hotels.csv       the TidyTuesday 2020-02-11 file, unchanged
+│   └── hotels.csv
 └── figures/
-    ├── fig1_cancel_rate_by_market_segment.png
-    ├── fig2_cancel_rate_by_arrival_month.png
-    ├── fig3_lead_time_hist_box.png
-    ├── fig4_lead_time_by_deposit_type.png
-    ├── fig5_cancel_rate_by_lead_time_band.png
-    ├── fig6_cancel_rate_by_hotel_deposit_customer.png
-    ├── fig7_booking_counts_by_category.png
-    ├── fig8_adr_hist_box.png
-    ├── fig9_bootstrap_median_lead_time.png
-    ├── fig10_holdout_2016_vs_2017.png
-    ├── fig11_online_vs_offline_by_deposit.png
-    └── cancel_rate_by_lead_band_and_hotel_exploratory.html   interactive Plotly chart
+    ├── agent_channel_deposit_comparison.png
+    ├── booking_lead_time_distribution.png
+    ├── booking_mix_category_overview.png
+    ├── booking_window_cancellation_gradient.png
+    ├── daily_rate_distribution_diagnostics.png
+    ├── deposit_group_lead_time_effect.png
+    ├── hotel_deposit_customer_rate_matrix.png
+    ├── lead_time_bootstrap_comparison.png
+    ├── market_channel_cancellation_profile.png
+    ├── monthly_hotel_cancellation_comparison.png
+    ├── temporal_holdout_validation.png
+    └── interactive_booking_window_dashboard.html
 ```
+
+### Main files
+
+- `analysis_plan.md` — Defines the business problem, decision context, metrics, research questions, hypotheses, and analysis methodology.
+- `data_audit.py` — Checks the dataset structure, data types, missing values, duplicates, date coverage, and cancellation patterns.
+- `evidence.py` — Performs the full analysis, statistical checks, sensitivity analysis, and figure generation.
+- `EDA_REPORT.md` — Presents the findings, interpretations, limitations, and business implications.
+- `ai_log.md` — Records the AI-generated suggestions, responses, and evaluation process.
+- `analysis_evidence_register.csv` — Records the AI suggestions, supporting checks, evidence, and final verdicts.
+- `requirements.txt` — Lists the pinned Python package versions.
 
 ## Requirements
 
-The final run used Python 3.13 with these packages, pinned in `requirements.txt`:
+The final analysis environment used Python 3.13 with the following package versions, recorded in `requirements.txt`.
 
 | Package | Version |
-|---|---|
+|---|---:|
 | pandas | 2.2.3 |
 | numpy | 2.2.6 |
 | scipy | 1.18.1 |
@@ -95,16 +112,27 @@ The final run used Python 3.13 with these packages, pinned in `requirements.txt`
 
 ## Data
 
-The file is included as `data/hotels.csv`, and the scripts read it from there. To download it again, use the [TidyTuesday 2020-02-11 page](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-11) or the [direct link](https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-02-11/hotels.csv), and save it under that name.
+The dataset is included in `data/hotels.csv`. The scripts load it directly from that location.
 
-As given on the TidyTuesday page: *"The data this week comes from an open hotel booking demand dataset from Antonio, Almeida and Nunes, 2019."*
+To obtain another copy, use either:
 
-**Citation:** Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief*, 22, 41-49. <https://doi.org/10.1016/j.dib.2018.11.126>
+- [TidyTuesday — 2020-02-11](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-11)
+- [Direct CSV download](https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-02-11/hotels.csv)
+
+Save the downloaded file as `hotels.csv` inside the `data/` directory.
+
+The TidyTuesday page identifies the source as an open hotel booking demand dataset from Antonio, Almeida, and Nunes (2019).
+
+**Dataset citation:**
+
+Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief*, 22, 41–49. https://doi.org/10.1016/j.dib.2018.11.126
+
+Additional data notes:
 
 - The article is open access under the CC BY 4.0 licence.
-- The authors removed hotel and customer identification, so the file has no booking or guest IDs.
-- The company and the Revenue Manager in this project are fictional; the data is real and public.
+- Hotel and customer identification information was removed by the authors. The dataset therefore does not contain booking IDs or guest IDs.
+- Hotel Insight Group and its Revenue Manager are fictional. The dataset itself is real and publicly available.
 
 ## Submitted version
 
-The submitted version is the latest commit on the `main` branch.
+The submitted version is represented by the latest commit on the `main` branch.
